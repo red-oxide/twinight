@@ -13,6 +13,9 @@ daylight and ends under the lights: every theme has a light and a dark variant.
 [Base24](https://github.com/tinted-theming/base24) color schemes for Nix, with a
 small library of format converters and a module for NixOS and Home Manager.
 
+**[twinight.red-oxide.org →](https://twinight.red-oxide.org)**, the themes and
+a guide to using them.
+
 **[Usage & configuration options →](./docs/usage.md)**
 
 **[Theme gallery →](./docs/gallery.md)**
@@ -102,6 +105,7 @@ tests/               one suite per area, plus shared fixtures
 themes/              one file per theme
 previews/            generated SVG previews (and cards/ for the gallery)
 docs/                usage guide, theme pages and the gallery
+site/                twinight.red-oxide.org (Zola, with rivet as a submodule)
 .tack/               pins: pins.toml is ours, tack writes the rest
 ```
 
@@ -121,6 +125,15 @@ file in it, so nothing needs registering:
   config. Toolkits (`gtk`, `qtct`) have none.
 
 A check fails if a program has no tests or a wrapper has no colors.
+
+A new bundled theme also needs a page on the website,
+`site/content/themes/<name>.md`; copy another theme's and change its front
+matter. `nix flake check` fails without it. The site itself:
+
+```sh
+just site-serve   # http://127.0.0.1:1111
+just site-build   # into site/public
+```
 
 ## License
 

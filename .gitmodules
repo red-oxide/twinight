@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+# SPDX-License-Identifier: MIT
+
+# The website's theme (site/, twinight.red-oxide.org).
+[submodule "site/themes/rivet"]
+	path = site/themes/rivet
+	url = https://github.com/red-oxide/rivet.git

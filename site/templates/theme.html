@@ -1,0 +1,62 @@
+{#-
+SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+SPDX-License-Identifier: MIT
+-#}
+{#-
+    A bundled theme's page: its docs/<name>.md, fetched from master on GitHub
+    at build time so docs/ stays the only copy, drawn in the theme itself.
+
+        [extra]
+        scheme = "harbor"    # the theme's file name in themes/
+
+    The doc's "## Title" line is dropped (the page has its own), its preview
+    image comes from static/previews (a link to the repository's previews/),
+    and its links to other themes' pages become this site's.
+-#}
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+    {%- set scheme = page.extra.scheme %}
+    {%- set light = scheme is ending_with(pat="-light") %}
+    {%- set repo = "https://github.com/red-oxide/twinight" %}
+    {%- set md = load_data(url="https://raw.githubusercontent.com/red-oxide/twinight/master/docs/" ~ scheme ~ ".md", format="plain", required=false) %}
+    {%- set md = md | default(value="## " ~ page.title ~ "\nCouldn't load this theme's page; read [docs/" ~ scheme ~ ".md](" ~ repo ~ "/blob/master/docs/" ~ scheme ~ ".md) on GitHub.") %}
+    {%- set parts = md | split(pat="\n## ") %}
+    {%- set body = parts[1:] | join(sep="\n## ") | split(pat="\n") %}
+    {%- set body = body[1:] | join(sep="\n") %}
+    {%- set body = body | replace(from="](../previews/", to="](" ~ get_url(path="previews") ~ "/") %}
+    {%- set body = body | replace(from="](./", to="](../") | replace(from=".md)", to="/)") %}
+    <article class="page theme-page">
+        <header>
+            <h1>{{ page.title }}</h1>
+            <p class="hero-subtitle">
+                <code>{{ scheme }}</code>, a {% if light %}light{% else %}dark{% endif %} theme
+            </p>
+        </header>
+        <div class="theme-frame content" data-theme="{{ scheme }}">{{ body | markdown | safe }}</div>
+        <div class="content">
+            {{ page.content | safe }}
+            <h2>Use it</h2>
+            <p>
+                With the <a href="{{ get_url(path='@/guide/module.md') }}">module</a>,
+                in NixOS or Home Manager:
+            </p>
+            <pre><code>base24.theme = "{{ scheme }}";</code></pre>
+            <p>
+                Or in Nix, from the library:
+                <code>inputs.twinight.lib.base24.themes.{{ scheme }}</code>.
+            </p>
+        </div>
+        <nav class="guide-steps" aria-label="Themes">
+            {%- if page.lower %}
+                <a class="guide-prev" rel="prev" href="{{ page.lower.permalink }}">← {{ page.lower.title }}</a>
+            {%- else %}
+                <a class="guide-prev" href="{{ get_url(path='@/themes/_index.md') }}">← Themes</a>
+            {%- endif %}
+            {%- if page.higher %}
+                <a class="guide-next" rel="next" href="{{ page.higher.permalink }}">{{ page.higher.title }} →</a>
+            {%- endif %}
+        </nav>
+    </article>
+{% endblock content %}

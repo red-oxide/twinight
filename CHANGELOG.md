@@ -17,6 +17,9 @@ Routine flake input updates and formatting commits are left out.
 
 - An icon, `assets/icon.svg` (and a 512 px PNG): a baseball half in shadow, like
   the moon at dusk, under CC BY-SA 4.0 like the red-oxide logo.
+- [twinight.red-oxide.org](https://twinight.red-oxide.org), built from `site/`:
+  every theme drawn in its own colors, a guide from installing to a themed
+  desktop, and the usage reference.
 
 ### Changed
 

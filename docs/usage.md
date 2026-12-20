@@ -159,8 +159,8 @@ kitty's palette.
 
 ### With nix-wrapper-modules
 
-`wrapperModules.<app>` (kitty, helix, zathura, mpv, yazi, niri) sets those
-colors on the matching
+`wrapperModules.<app>` (bat, eza, fish, git, helix, imv, kitty, mpv, niri,
+ripgrep, starship, yazi and zathura) sets those colors on the matching
 [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
 wrapper. Import it and pick a theme:
 

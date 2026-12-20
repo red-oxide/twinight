@@ -2,4 +2,8 @@
 # SPDX-License-Identifier: MIT
 
 result
-*.zip.direnv/
+*.zip
+.direnv/
+
+# The website's build (site/)
+/site/public/

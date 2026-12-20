@@ -1,0 +1,48 @@
+// SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+// SPDX-License-Identifier: MIT
+
+// twinight.red-oxide.org's rules on top of rivet (extra.rivet.site_css): the
+// guide's step numbers and links, as on pressbox.red-oxide.org, and the frame
+// each theme's page is drawn in.
+
+.guide-step-number {
+  margin: 0 0 0.25rem;
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.guide-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--background-highlight);
+
+  .guide-next {
+    margin-left: auto;
+  }
+}
+
+// A theme's page: its palette and table, in the theme's own colors
+// (data-theme on the frame).
+.theme-frame {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--background-highlight);
+  border-radius: var(--border-radius);
+  background: var(--background);
+  color: var(--foreground);
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}

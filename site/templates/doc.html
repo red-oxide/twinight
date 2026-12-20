@@ -1,0 +1,38 @@
+{#-
+SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
+SPDX-License-Identifier: MIT
+-#}
+{#-
+    A reference page rendered from one of the repository's docs/*.md files,
+    fetched from master on GitHub at build time so docs/ stays the only copy:
+
+        [extra]
+        source = "usage.md"
+
+    Links to other docs/ files point at them on GitHub.
+-#}
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+    {%- set repo = "https://github.com/red-oxide/twinight" %}
+    {%- set md = load_data(url="https://raw.githubusercontent.com/red-oxide/twinight/master/docs/" ~ page.extra.source, format="plain", required=false) %}
+    {%- set md = md | default(value="Couldn't load this page; read [docs/" ~ page.extra.source ~ "](./" ~ page.extra.source ~ ") on GitHub.") %}
+    {%- set md = md | replace(from="](./", to="](" ~ repo ~ "/blob/master/docs/") %}
+    <article class="page">
+        <header>
+            <h1>{{ page.title }}</h1>
+            {%- if page.description %}
+                <p class="hero-subtitle">{{ page.description }}</p>
+            {%- endif %}
+        </header>
+        <div class="content">
+            {{ page.content | safe }}
+            {{ md | markdown | safe }}
+        </div>
+        <p class="meta">
+            From <a href="{{ repo }}/blob/master/docs/{{ page.extra.source }}">docs/{{ page.extra.source }}</a>
+            in the twinight repository.
+        </p>
+    </article>
+{% endblock content %}

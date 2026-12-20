@@ -28,7 +28,7 @@ GTK and Qt apps and your boot splash with it.
   recolored NixOS logo.
 - **A library** of format converters: YAML, JSON, SCSS, QML and SVG.
 
-{{ <schemes names={["birdland", "spangled-light", "harbor"]} link="themes/" /> }}
+{{ <schemes names="birdland, spangled-light, harbor" link="themes/" /> }}
 
 ## Get started
 

@@ -22,11 +22,11 @@ Manager, as `homeModules.default`. Import it and name a theme from the
 }
 ```
 
-| Option               | Default      | Description                              |
+| Option | Default | Description |
 | -------------------- | ------------ | ---------------------------------------- |
-| `base24.enable`      | `true`       | expose the theme as `config.lib.base24`  |
-| `base24.theme`       | `"birdland"` | a bundled theme's name                   |
-| `base24.customTheme` | `null`       | a theme of your own; overrides `theme`   |
+| `base24.enable` | `true` | expose the theme as `config.lib.base24` |
+| `base24.theme` | `"birdland"` | a bundled theme's name |
+| `base24.customTheme` | `null` | a theme of your own; overrides `theme` |
 
 ## Using the colors
 

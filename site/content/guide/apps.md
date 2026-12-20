@@ -46,10 +46,10 @@ base24.theme = config.lib.base24.colors;
 
 Two wrappers have an extra option:
 
-| Option             | Wrappers        | Does                                                       |
+| Option | Wrappers | Does |
 | ------------------ | --------------- | ---------------------------------------------------------- |
-| `base24.opacity`   | kitty, zathura  | the background's opacity; below 1 it's left to the compositor |
-| `base24.transparent` | helix         | leave the background to the terminal                       |
+| `base24.opacity` | kitty, zathura | the background's opacity; below 1 it's left to the compositor |
+| `base24.transparent` | helix | leave the background to the terminal |
 
 The Helix wrapper adds the theme as `base24` and selects it, at default
 priority, so you can still pick another. twinight doesn't depend on

@@ -33,20 +33,20 @@ NixOS module rather than a wrapper: `nixosModules.toolkits`. It imports the
 }
 ```
 
-| Option              | Default | Colors                                 |
+| Option | Default | Colors |
 | ------------------- | ------- | -------------------------------------- |
-| `base24.gtk.enable` | `false` | GTK 3, GTK 4 and libadwaita apps       |
-| `base24.qt.enable`  | `false` | Qt 5 and Qt 6 apps, with Fusion style  |
+| `base24.gtk.enable` | `false` | GTK 3, GTK 4 and libadwaita apps |
+| `base24.qt.enable` | `false` | Qt 5 and Qt 6 apps, with Fusion style |
 
 The `toolkits` settings are optional. Each is `{ name; package ? null; }`, plus
 `size` for fonts and cursors, and a package given is installed:
 
-| Option                          | Default size | Used by                                |
+| Option | Default size | Used by |
 | ------------------------------- | ------------ | -------------------------------------- |
-| `base24.toolkits.iconTheme`     |              | GTK and Qt                             |
-| `base24.toolkits.font`          | 11           | GTK and Qt (Qt's `general` font)       |
-| `base24.toolkits.monospaceFont` | 11           | GTK (dconf) and Qt (Qt's `fixed` font) |
-| `base24.toolkits.cursorTheme`   | 24           | GTK                                    |
+| `base24.toolkits.iconTheme` | | GTK and Qt |
+| `base24.toolkits.font` | 11 | GTK and Qt (Qt's `general` font) |
+| `base24.toolkits.monospaceFont` | 11 | GTK (dconf) and Qt (Qt's `fixed` font) |
+| `base24.toolkits.cursorTheme` | 24 | GTK |
 
 ## What it sets
 

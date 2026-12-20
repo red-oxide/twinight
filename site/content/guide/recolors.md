@@ -37,11 +37,11 @@ until you turn it on:
 theme's background, a logo turning while the system boots, and prompts, like
 the disk password, in the theme's text color.
 
-| Option                     | Default            | Description                                                      |
+| Option | Default | Description |
 | -------------------------- | ------------------ | ---------------------------------------------------------------- |
-| `base24.plymouth.enable`   | `false`            | the splash                                                       |
-| `base24.plymouth.logo`     | the NixOS snowflake | the image in the middle                                         |
-| `base24.plymouth.animated` | `true`             | turn the logo; turn off for a logo that looks wrong rotated      |
+| `base24.plymouth.enable` | `false` | the splash |
+| `base24.plymouth.logo` | the NixOS snowflake | the image in the middle |
+| `base24.plymouth.animated` | `true` | turn the logo; turn off for a logo that looks wrong rotated |
 
 ## GtkSourceView
 

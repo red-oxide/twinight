@@ -76,9 +76,9 @@ in
   );
 
   # ...and one on the website, site/content/themes/<name>.md.
-  sitePagesExist = builtins.all (
-    name: builtins.pathExists (../site/content/themes + "/${name}.md")
-  ) (builtins.attrNames themes);
+  sitePagesExist = builtins.all (name: builtins.pathExists (../site/content/themes + "/${name}.md")) (
+    builtins.attrNames themes
+  );
 
   # docs/gallery.md must match `nix eval --raw .#lib.base24.gallery`.
   galleryUpToDate = builtins.readFile ../docs/gallery.md == base24.gallery;

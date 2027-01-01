@@ -39,12 +39,13 @@ a guide to using them.
 - **Format converters**: `toYaml` (tinted-theming scheme format), `toJson`,
   `toScss`, `toQml`, `toSvg` (the palette preview images) and `toCardSvg` (the
   gallery cards).
-- **Application colors**: `apps.kitty`, `apps.fish`, `apps.starship`,
-  `apps.bat`, `apps.eza`, `apps.ripgrep`, `apps.git`, `apps.imv`,
-  `apps.macchina`, `apps.gtksourceview`, `apps.helix`, `apps.zathura`,
-  `apps.mpv`, `apps.yazi` and `apps.niri` give each program's color settings as
-  a Nix attrset, and `wrapperModules.<app>` (all but macchina and gtksourceview)
-  applies them to a
+- **Application colors**: `apps.<program>` gives each program's color
+  settings as a Nix attrset: terminals (kitty, foot, alacritty, ghostty,
+  wezterm), the desktop (niri, Hyprland, hyprlock, swaylock, waybar, fuzzel,
+  mako, imv, mpv, zathura), the shell (fish, starship, tmux, btop, bat, eza,
+  ripgrep, git, yazi, macchina) and editors (Helix, GtkSourceView). And
+  `wrapperModules.<app>` (all but macchina, gtksourceview and waybar) applies
+  them to a
   [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
   wrapper with one `base24.theme` option.
 - **GTK and Qt apps**: `nixosModules.toolkits` colors GTK 3, GTK 4, libadwaita,

@@ -178,6 +178,18 @@ looks like a plain base16 mapping.
 | `apps.mpv theme` | mpv options for the on-screen display |
 | `apps.yazi theme` | yazi `theme.toml` colors |
 | `apps.niri theme` | niri `layout` colors |
+| `apps.foot theme` | foot.ini `colors-dark` or `colors-light` (by the theme's variant) and `main.initial-color-theme` |
+| `apps.alacritty theme` | alacritty.toml `colors` |
+| `apps.ghostty theme` | ghostty config colors and `palette` |
+| `apps.wezterm theme` | A wezterm `colors` table, including the tab bar |
+| `apps.hyprland theme` | Hyprland (0.55+, Lua) border, group, groupbar, shadow and background colors, for `hl.config()` |
+| `apps.hyprlock theme` | `variables` (`$base00`–`$base17`, as `rgb()`) and `widgets` (a themed background and input field) |
+| `apps.swaylock theme` | swaylock config colors for each indicator state |
+| `apps.waybar theme` | A stylesheet: `@define-color` for every color and a few named ones, then a base style for the bar |
+| `apps.fuzzel theme` | fuzzel.ini `colors` (RRGGBBAA) |
+| `apps.mako theme` | mako config colors, with a border for each urgency |
+| `apps.btop theme` | A btop theme, as `theme[key]` names |
+| `apps.tmux theme` | tmux options (`set -g`) for the status line, windows, panes, messages and copy mode |
 | `apps.gtk theme` | libadwaita's colors: `colors`, plus `css.gtk4` (CSS variables) and `css.gtk3` (`@define-color`, for adw-gtk3) |
 | `apps.qtct theme` | A qt5ct/qt6ct color scheme for `lib.generators.toINI` |
 
@@ -186,8 +198,9 @@ kitty's palette.
 
 ### With nix-wrapper-modules
 
-`wrapperModules.<app>` (bat, eza, fish, git, helix, imv, kitty, mpv, niri,
-ripgrep, starship, yazi and zathura) sets those colors on the matching
+`wrapperModules.<app>` (alacritty, bat, btop, eza, fish, foot, fuzzel, ghostty,
+git, helix, hyprland, hyprlock, imv, kitty, mako, mpv, niri, ripgrep, starship,
+swaylock, tmux, wezterm, yazi and zathura) sets those colors on the matching
 [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
 wrapper. Import it and pick a theme:
 
@@ -196,7 +209,7 @@ inputs.nix-wrapper-modules.wrappers.kitty.wrap {
   inherit pkgs;
   imports = [ inputs.twinight.wrapperModules.kitty ];
   base24.theme = "birdland"; # or an attrset of base00–base17
-  base24.opacity = 0.95;     # kitty and zathura
+  base24.opacity = 0.95;     # the terminals and zathura
 }
 ```
 
@@ -204,6 +217,16 @@ The helix module adds the theme as `base24` and selects it (`settings.theme`, at
 default priority, so you can pick another). It has a `transparent` option that
 leaves the background to the terminal. This flake doesn't depend on
 nix-wrapper-modules: the modules only set the wrappers' own options.
+
+The hyprland module puts an `hl.config()` call at the start of `configFile`, so
+your own config can change any of its colors; give the rest of your config as
+lines there, since a path can't be merged with it. The hyprlock module always
+sets the `$base00`–`$base17` variables and adds its background and input field
+unless `base24.widgets = false`. The btop module adds the theme as `base24` and
+selects it at default priority. The tmux module puts its `set -g` lines at the
+start of `configBefore`. There's no waybar module: nix-wrapper-modules' waybar
+wrapper doesn't pass its `style.css` to waybar yet, so put `apps.waybar theme`
+in your own stylesheet.
 
 Without flakes, import them from `wrappers/` the way you import `lib/`:
 

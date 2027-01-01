@@ -12,9 +12,14 @@ SPDX-License-Identifier: MIT
 twinight has color settings for these programs, each in that program's own
 format:
 
-bat, eza, fish, git, Helix, imv, kitty, macchina, mpv, niri, ripgrep, starship,
-yazi and zathura, plus GtkSourceView, GTK and Qt (see
-[GTK and Qt apps](@/guide/toolkits.md)).
+- **Terminals**: kitty, foot, Alacritty, Ghostty and WezTerm
+- **Desktop**: niri, Hyprland, hyprlock, swaylock, Waybar, fuzzel, mako, imv,
+  mpv and zathura
+- **Shell**: fish, starship, tmux, btop, bat, eza, ripgrep, git, yazi and
+  macchina
+- **Editors**: Helix and GtkSourceView
+
+plus GTK and Qt (see [GTK and Qt apps](@/guide/toolkits.md)).
 
 They use all 24 colors: `base10` and `base11`, the darker backgrounds, for the
 chrome around the content, like popups, menus, inactive tabs and status bars,
@@ -23,7 +28,7 @@ diffs and focus indicators.
 
 ## With nix-wrapper-modules
 
-For every program but macchina and GtkSourceView, `wrapperModules.<program>`
+For every program but macchina, GtkSourceView and Waybar, `wrapperModules.<program>`
 sets those colors on the matching
 [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
 wrapper. Import it and pick a theme:
@@ -44,15 +49,21 @@ follow the [module's](@/guide/module.md) choice:
 base24.theme = config.lib.base24.colors;
 ```
 
-Two wrappers have an extra option:
+Three wrappers have an extra option:
 
 | Option | Wrappers | Does |
 | ------------------ | --------------- | ---------------------------------------------------------- |
-| `base24.opacity` | kitty, zathura | the background's opacity; below 1 it's left to the compositor |
+| `base24.opacity` | kitty, foot, Alacritty, Ghostty, WezTerm, zathura | the background's opacity; below 1 it's left to the compositor |
+| `base24.widgets` | hyprlock | add a themed background and input field (default `true`); the `$base00`–`$base17` variables are always set |
 | `base24.transparent` | helix | leave the background to the terminal |
 
-The Helix wrapper adds the theme as `base24` and selects it, at default
-priority, so you can still pick another. twinight doesn't depend on
+The Helix and btop wrappers add the theme as `base24` and select it, at default
+priority, so you can still pick another. The Hyprland and tmux wrappers put
+their colors at the start of the config (`configFile` and `configBefore`), so
+your own lines after them win. For Hyprland, give your config as lines: a path
+can't be merged. Waybar has no wrapper for now, because nix-wrapper-modules'
+Waybar wrapper doesn't pass its `style.css` on to Waybar; use `apps.waybar` in
+your own stylesheet. twinight doesn't depend on
 nix-wrapper-modules: the modules only set the wrappers' own options.
 
 ## As plain Nix

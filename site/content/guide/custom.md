@@ -1,6 +1,6 @@
 +++
 title = "Your own theme"
-description = "Use a theme of your own with the module, the wrappers and the library."
+description = "Use a theme of your own, or one from the tinted gallery, with the module, the wrappers and the library."
 weight = 6
 +++
 
@@ -55,6 +55,30 @@ toolkits and the recolors, uses it. A wrapper takes the same attrset as its
 A Base16 theme, with only `base00`–`base0F`, works too. The missing colors fall
 back: `base10` and `base11` to `base00`, and `base12`–`base17` to the matching
 normal accent, so it looks like a plain Base16 mapping.
+
+## From the tinted gallery
+
+You don't have to write one: `lib.base24.tinted` has every Base16 and Base24
+scheme in the [tinted gallery](https://tinted-theming.github.io/tinted-gallery/),
+over 500 of them from
+[tinted-theming/schemes](https://github.com/tinted-theming/schemes), keyed by
+its name there. Each is a theme attrset, so it goes where your own would:
+
+```nix
+{ inputs, ... }:
+{
+  base24.customTheme = inputs.twinight.lib.base24.tinted.gruvbox-dark-hard;
+}
+```
+
+A wrapper takes it as its `base24.theme` the same way. Where a scheme comes in
+both systems, `tinted.<name>` is the Base24 one; `tinted.base16.<name>` and
+`tinted.base24.<name>` pick one, and `tinted.source` names the upstream commit
+the data came from. twinight refreshes the collection weekly.
+
+These are other people's schemes, kept apart from twinight's own themes, so
+they don't carry the 4.5:1 contrast promise. To check one yourself, use
+`contrastRatio`, below.
 
 ## Checking it
 

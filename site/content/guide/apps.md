@@ -18,6 +18,7 @@ format:
 - **Shell**: fish, starship, tmux, btop, bat, eza, ripgrep, git, yazi and
   macchina
 - **Editors**: Helix and GtkSourceView
+- **CAD**: FreeCAD and ConstructCraft (see [CAD apps](#cad-apps))
 
 plus GTK and Qt (see [GTK and Qt apps](@/guide/toolkits.md)).
 
@@ -28,7 +29,7 @@ diffs and focus indicators.
 
 ## With nix-wrapper-modules
 
-For every program but macchina, GtkSourceView and Waybar, `wrapperModules.<program>`
+For every program but macchina, GtkSourceView, Waybar and the CAD apps, `wrapperModules.<program>`
 sets those colors on the matching
 [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
 wrapper. Import it and pick a theme:
@@ -46,7 +47,7 @@ inputs.nix-wrapper-modules.wrappers.kitty.wrap {
 follow the [module's](@/guide/module.md) choice:
 
 ```nix
-base24.theme = config.lib.base24.colors;
+base24.theme = config.lib.base24.selected;
 ```
 
 Three wrappers have an extra option:
@@ -84,3 +85,40 @@ in
 `apps.helix` takes `{ theme, transparent ? false }` and `apps.zathura`
 `{ theme, opacity ? 1.0 }`; the rest take the theme alone. Programs that use the
 terminal's 16 colors, like bat's `base16` theme, follow kitty's palette.
+
+## CAD apps
+
+FreeCAD and ConstructCraft aren't wrapped by nix-wrapper-modules; their own
+flakes take the colors.
+
+**FreeCAD** (1.1 or later): `apps.freecad theme` is a parameter tree in
+[freecad-flake](https://github.com/chrisppy/freecad-flake)'s `userCfg` format.
+It picks FreeCAD's built-in Dark or Light theme by the theme's variant and
+replaces its stylesheet colors through `Themes/UserParameters`, then colors the
+3D view, selection, the sketcher, the navigation cube, the Python console and
+editor, the report view, and Draft, Measure, PartDesign, Spreadsheet and
+TechDraw. Use `cfgMode = "merge"`, so the colors are set at every launch and the
+rest of your preferences stay FreeCAD's:
+
+```nix
+programs.freecad = {
+  userCfg = inputs.twinight.lib.base24.apps.freecad config.lib.base24.selected;
+  cfgMode = "merge";
+};
+```
+
+`userCfg` merges across modules, so your own `userCfg` settings can sit in
+another module. TechDraw pages stay white, since drawings print.
+
+**ConstructCraft** builds its palettes in, with no theme file to read, so
+[constructcraft-flake](https://github.com/chrisppy/constructcraft-flake)'s
+package takes a `palette` override that replaces its dark palette (or its light
+one, for a light theme) at build time. Pick that one in ConstructCraft's
+preferences. The paper under drawings and the matte around renders keep
+ConstructCraft's colors.
+
+```nix
+inputs.constructcraft-flake.packages.${pkgs.system}.default.override {
+  palette = inputs.twinight.lib.base24.apps.constructcraft config.lib.base24.selected;
+}
+```

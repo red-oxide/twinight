@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="201" viewBox="0 0 392 201" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<title>Rain Delay Light</title>
+<rect x="0.5" y="0.5" width="391" height="200" rx="10" fill="#eef1f3" stroke="#d5dbe0"/>
+<clipPath id="strip"><rect x="16" y="123" width="360" height="28" rx="4"/></clipPath>
+<text x="16" y="30" font-size="11" xml:space="preserve"><tspan fill="#98a1aa"># Opening day at the ballpark</tspan></text>
+<text x="16" y="47" font-size="11" xml:space="preserve"><tspan fill="#755f84">def </tspan><tspan fill="#526985">first_pitch</tspan><tspan fill="#1f262d">(</tspan><tspan fill="#985450">team</tspan><tspan fill="#1f262d">: </tspan><tspan fill="#7f6400">str</tspan><tspan fill="#1f262d">, </tspan><tspan fill="#985450">inning</tspan><tspan fill="#1f262d">: </tspan><tspan fill="#7f6400">int</tspan><tspan fill="#1f262d"> = </tspan><tspan fill="#8c5c38">1</tspan><tspan fill="#1f262d">) -&gt; </tspan><tspan fill="#7f6400">Game</tspan><tspan fill="#1f262d">:</tspan></text>
+<text x="16" y="64" font-size="11" xml:space="preserve"><tspan fill="#755f84">    if not </tspan><tspan fill="#985450">team</tspan><tspan fill="#1f262d">:</tspan></text>
+<text x="16" y="81" font-size="11" xml:space="preserve"><tspan fill="#755f84">        raise </tspan><tspan fill="#7f6400">ValueError</tspan><tspan fill="#1f262d">(</tspan><tspan fill="#4f6f4b">&quot;no lineup\n&quot;</tspan><tspan fill="#1f262d">)</tspan></text>
+<text x="16" y="98" font-size="11" xml:space="preserve"><tspan fill="#755f84">    return </tspan><tspan fill="#7f6400">Game</tspan><tspan fill="#1f262d">(home=</tspan><tspan fill="#4f6f4b">&quot;Birds&quot;</tspan><tspan fill="#1f262d">, innings=</tspan><tspan fill="#8c5c38">9</tspan><tspan fill="#1f262d"> + </tspan><tspan fill="#985450">inning</tspan><tspan fill="#1f262d">)</tspan></text>
+<g clip-path="url(#strip)">
+<rect x="16" y="123" width="15" height="28" fill="#eef1f3"><title>base00 #eef1f3</title></rect>
+<rect x="31" y="123" width="15" height="28" fill="#e5e9ec"><title>base01 #e5e9ec</title></rect>
+<rect x="46" y="123" width="15" height="28" fill="#d5dbe0"><title>base02 #d5dbe0</title></rect>
+<rect x="61" y="123" width="15" height="28" fill="#98a1aa"><title>base03 #98a1aa</title></rect>
+<rect x="76" y="123" width="15" height="28" fill="#5c6670"><title>base04 #5c6670</title></rect>
+<rect x="91" y="123" width="15" height="28" fill="#1f262d"><title>base05 #1f262d</title></rect>
+<rect x="106" y="123" width="15" height="28" fill="#171c22"><title>base06 #171c22</title></rect>
+<rect x="121" y="123" width="15" height="28" fill="#0f1317"><title>base07 #0f1317</title></rect>
+<rect x="136" y="123" width="15" height="28" fill="#985450"><title>base08 #985450</title></rect>
+<rect x="151" y="123" width="15" height="28" fill="#8c5c38"><title>base09 #8c5c38</title></rect>
+<rect x="166" y="123" width="15" height="28" fill="#7f6400"><title>base0A #7f6400</title></rect>
+<rect x="181" y="123" width="15" height="28" fill="#4f6f4b"><title>base0B #4f6f4b</title></rect>
+<rect x="196" y="123" width="15" height="28" fill="#466e6e"><title>base0C #466e6e</title></rect>
+<rect x="211" y="123" width="15" height="28" fill="#526985"><title>base0D #526985</title></rect>
+<rect x="226" y="123" width="15" height="28" fill="#755f84"><title>base0E #755f84</title></rect>
+<rect x="241" y="123" width="15" height="28" fill="#716554"><title>base0F #716554</title></rect>
+<rect x="256" y="123" width="15" height="28" fill="#eaedef"><title>base10 #eaedef</title></rect>
+<rect x="271" y="123" width="15" height="28" fill="#e7eaec"><title>base11 #e7eaec</title></rect>
+<rect x="286" y="123" width="15" height="28" fill="#884642"><title>base12 #884642</title></rect>
+<rect x="301" y="123" width="15" height="28" fill="#6e5600"><title>base13 #6e5600</title></rect>
+<rect x="316" y="123" width="15" height="28" fill="#41613d"><title>base14 #41613d</title></rect>
+<rect x="331" y="123" width="15" height="28" fill="#386060"><title>base15 #386060</title></rect>
+<rect x="346" y="123" width="15" height="28" fill="#445b76"><title>base16 #445b76</title></rect>
+<rect x="361" y="123" width="15" height="28" fill="#675175"><title>base17 #675175</title></rect>
+</g>
+<rect x="16" y="123" width="360" height="28" rx="4" fill="none" stroke="#d5dbe0"/>
+<rect x="16" y="165" width="58" height="20" rx="10" fill="#e5e9ec" stroke="#d5dbe0"/>
+<text x="45" y="179" fill="#5c6670" font-size="11" text-anchor="middle">base24</text>
+<rect x="80" y="165" width="51" height="20" rx="10" fill="#e5e9ec" stroke="#d5dbe0"/>
+<text x="105" y="179" fill="#5c6670" font-size="11" text-anchor="middle">light</text>
+</svg>

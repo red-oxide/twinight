@@ -25,10 +25,13 @@ a guide to using them.
 - **Bundled themes**, each with a dark variant and a `-light` one:
   [`birdland`](./docs/birdland.md), [`spangled`](./docs/spangled.md),
   [`eastern-shore`](./docs/eastern-shore.md),
-  [`blue-crab`](./docs/blue-crab.md), [`harbor`](./docs/harbor.md) and
-  [`red-oxide`](./docs/red-oxide.md). Every accent reaches 4.5:1 contrast on the
-  background, and `nix flake check` tests it. Every file in `themes/` is picked
-  up automatically.
+  [`blue-crab`](./docs/blue-crab.md), [`harbor`](./docs/harbor.md),
+  [`red-oxide`](./docs/red-oxide.md), [`twinight`](./docs/twinight.md),
+  [`scorecard`](./docs/scorecard.md), [`rain-delay`](./docs/rain-delay.md),
+  [`cactus`](./docs/cactus.md), [`grapefruit`](./docs/grapefruit.md),
+  [`barnstorm`](./docs/barnstorm.md) and [`blue-ridge`](./docs/blue-ridge.md).
+  Every accent reaches 4.5:1 contrast on the background, and `nix flake check`
+  tests it. Every file in `themes/` is picked up automatically.
 - **The tinted-theming gallery**: `lib.base24.tinted.<name>` has all of
   [tinted-theming's](https://tinted-theming.github.io/tinted-gallery/) Base16
   and Base24 schemes, over 500, to use as a custom theme. They're regenerated

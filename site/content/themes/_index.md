@@ -1,6 +1,6 @@
 +++
 title = "Themes"
-description = "Six themes, each with a dark and a light variant. Select one for its full palette."
+description = "Thirteen themes, each with a dark and a light variant. Select one for its full palette."
 sort_by = "weight"
 template = "themes.html"
 +++

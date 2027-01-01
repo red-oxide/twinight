@@ -190,6 +190,8 @@ looks like a plain base16 mapping.
 | `apps.mako theme` | mako config colors, with a border for each urgency |
 | `apps.btop theme` | A btop theme, as `theme[key]` names |
 | `apps.tmux theme` | tmux options (`set -g`) for the status line, windows, panes, messages and copy mode |
+| `apps.freecad theme` | FreeCAD 1.1+ preferences for freecad-flake's `userCfg` (see [CAD apps](#cad-apps)) |
+| `apps.constructcraft theme` | ConstructCraft's color tokens for constructcraft-flake's `palette` (see [CAD apps](#cad-apps)) |
 | `apps.gtk theme` | libadwaita's colors: `colors`, plus `css.gtk4` (CSS variables) and `css.gtk3` (`@define-color`, for adw-gtk3) |
 | `apps.qtct theme` | A qt5ct/qt6ct color scheme for `lib.generators.toINI` |
 
@@ -236,6 +238,43 @@ let
   wrappers = import "${twinight}/wrappers" { inherit (pkgs) lib; inherit base24; };
 in
 wrappers.kitty
+```
+
+## CAD apps
+
+FreeCAD and ConstructCraft aren't wrapped by nix-wrapper-modules; their own
+flakes take the colors.
+
+**FreeCAD** (1.1 or later): `apps.freecad theme` is a parameter tree in
+[freecad-flake](https://github.com/chrisppy/freecad-flake)'s `userCfg` format.
+It picks FreeCAD's built-in Dark or Light theme by the theme's variant and
+replaces its stylesheet colors through `Themes/UserParameters`, then colors the
+3D view, selection, the sketcher, the navigation cube, the Python console and
+editor, the report view, and Draft, Measure, PartDesign, Spreadsheet and
+TechDraw. Use `cfgMode = "merge"`, so the colors are set at every launch and the
+rest of your preferences stay FreeCAD's:
+
+```nix
+programs.freecad = {
+  userCfg = inputs.twinight.lib.base24.apps.freecad config.lib.base24.selected;
+  cfgMode = "merge";
+};
+```
+
+`userCfg` merges across modules, so your own `userCfg` settings can sit in
+another module. TechDraw pages stay white, since drawings print.
+
+**ConstructCraft** builds its palettes in, with no theme file to read, so
+[constructcraft-flake](https://github.com/chrisppy/constructcraft-flake)'s
+package takes a `palette` override that replaces its dark palette (or its light
+one, for a light theme) at build time. Pick that one in ConstructCraft's
+preferences. The paper under drawings and the matte around renders keep
+ConstructCraft's colors.
+
+```nix
+inputs.constructcraft-flake.packages.${pkgs.system}.default.override {
+  palette = inputs.twinight.lib.base24.apps.constructcraft config.lib.base24.selected;
+}
 ```
 
 ## GTK and Qt apps

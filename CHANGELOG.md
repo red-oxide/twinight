@@ -15,6 +15,11 @@ Routine flake input updates and formatting commits are left out.
 
 ### Added
 
+- FreeCAD and ConstructCraft colors: `apps.freecad` is FreeCAD 1.1+
+  preferences for freecad-flake's `userCfg` (its Dark or Light theme with the
+  stylesheet recolored, plus the 3D view, sketcher, editor and workbenches), and
+  `apps.constructcraft` is ConstructCraft's color tokens for
+  constructcraft-flake's `palette` override.
 - Colors for twelve more programs in `lib.base24.apps`, with a
   `wrapperModules` module for each but waybar: the terminals foot, Alacritty,
   Ghostty and WezTerm (with `base24.opacity`), Hyprland (0.55+, Lua config),

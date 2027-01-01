@@ -43,8 +43,9 @@ a guide to using them.
   settings as a Nix attrset: terminals (kitty, foot, alacritty, ghostty,
   wezterm), the desktop (niri, Hyprland, hyprlock, swaylock, waybar, fuzzel,
   mako, imv, mpv, zathura), the shell (fish, starship, tmux, btop, bat, eza,
-  ripgrep, git, yazi, macchina) and editors (Helix, GtkSourceView). And
-  `wrapperModules.<app>` (all but macchina, gtksourceview and waybar) applies
+  ripgrep, git, yazi, macchina), editors (Helix, GtkSourceView) and CAD
+  (FreeCAD, ConstructCraft). And `wrapperModules.<app>` (all but macchina,
+  gtksourceview, waybar and the CAD apps) applies
   them to a
   [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
   wrapper with one `base24.theme` option.

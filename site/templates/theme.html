@@ -21,7 +21,12 @@ SPDX-License-Identifier: MIT
     {%- set light = scheme is ending_with(pat="-light") %}
     {%- set repo = "https://github.com/red-oxide/twinight" %}
     {%- set md = load_data(url="https://raw.githubusercontent.com/red-oxide/twinight/master/docs/" ~ scheme ~ ".md", format="plain", required=false) %}
-    {%- set md = md | default(value="## " ~ page.title ~ "\nCouldn't load this theme's page; read [docs/" ~ scheme ~ ".md](" ~ repo ~ "/blob/master/docs/" ~ scheme ~ ".md) on GitHub.") %}
+    {#- A failed fetch gives none, which `default` doesn't replace: a theme
+        whose page isn't on master yet (in its own pull request) would fail the
+        build. -#}
+    {%- if not md %}
+        {%- set md = "## " ~ page.title ~ "\nCouldn't load this theme's page; read [docs/" ~ scheme ~ ".md](" ~ repo ~ "/blob/master/docs/" ~ scheme ~ ".md) on GitHub." %}
+    {%- endif %}
     {%- set parts = md | split(pat="\n## ") %}
     {%- set body = parts[1:] | join(sep="\n## ") | split(pat="\n") %}
     {%- set body = body[1:] | join(sep="\n") %}

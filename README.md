@@ -29,6 +29,10 @@ a guide to using them.
   [`red-oxide`](./docs/red-oxide.md). Every accent reaches 4.5:1 contrast on the
   background, and `nix flake check` tests it. Every file in `themes/` is picked
   up automatically.
+- **The tinted-theming gallery**: `lib.base24.tinted.<name>` has all of
+  [tinted-theming's](https://tinted-theming.github.io/tinted-gallery/) Base16
+  and Base24 schemes, over 500, to use as a custom theme. They're regenerated
+  weekly and kept apart from the bundled themes.
 - **Format converters**: `toYaml` (tinted-theming scheme format), `toJson`,
   `toScss`, `toQml`, `toSvg` (the palette preview images) and `toCardSvg` (the
   gallery cards).

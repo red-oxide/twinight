@@ -101,6 +101,33 @@ nix eval --raw .#lib.base24.gallery > docs/gallery.md
 `nix flake check` fails if the page is missing or if any generated file is
 missing or out of date.
 
+## Themes from the tinted-theming gallery
+
+`lib.base24.tinted` holds every Base16 and Base24 scheme in
+[tinted-theming/schemes](https://github.com/tinted-theming/schemes), the
+collection behind the
+[tinted gallery](https://tinted-theming.github.io/tinted-gallery/), keyed by its
+file name there. Each is a theme attrset like the one above, so it goes wherever
+a custom theme does:
+
+```nix
+# The module
+base24.customTheme = inputs.twinight.lib.base24.tinted.gruvbox-dark-hard;
+
+# A wrapper module
+base24.theme = inputs.twinight.lib.base24.tinted.dracula;
+```
+
+`tinted.<name>` is the Base24 scheme when both systems have one (a Base16 scheme
+gets twinight's fallbacks for `base10`–`base17`). `tinted.base16.<name>` and
+`tinted.base24.<name>` pick one system, and `tinted.source` says which upstream
+commit the data came from.
+
+These are other people's schemes: they're kept apart from the bundled themes,
+and twinight's contrast test doesn't apply to them. The data is
+`tinted/schemes.json`, which `just tinted` regenerates from tinted-theming's
+newest schemes; a workflow does that weekly.
+
 ## NixOS and Home Manager module
 
 The same module is exported as `nixosModules.default` and `homeModules.default`

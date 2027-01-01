@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2027 Chris Palmer <chris@red-oxide.org>
+# SPDX-License-Identifier: MIT
+
+# Regenerates tinted/schemes.json (lib.base24.tinted) from tinted-theming's
+# newest schemes and commits it when anything changed.
+name: Update tinted schemes
+
+on:
+  schedule:
+    # Mondays at 02:00 UTC
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tinted:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          extra_nix_config: |
+            extra-substituters = https://cache.manic.systems
+            extra-trusted-public-keys = cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=
+
+      # The dev shell's Python, with PyYAML, runs the converter.
+      - name: Regenerate the schemes
+        run: nix develop --command just tinted
+
+      # Fail before committing data that doesn't evaluate or pass the tests.
+      - name: Check the flake
+        run: nix flake check
+
+      - name: Commit and push the schemes
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
+        with:
+          commit_message: "chore: update tinted schemes"
+          file_pattern: tinted/schemes.json

@@ -40,6 +40,16 @@ tack *args:
 # Check formatting and the flake
 verify: fmt-check check
 
+# Regenerate tinted/schemes.json from tinted-theming's newest schemes
+# (lib.base24.tinted; the update-tinted workflow does this weekly)
+tinted:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    src=$(mktemp -d)
+    trap 'rm -rf "$src"' EXIT
+    git clone --quiet --depth 1 https://github.com/tinted-theming/schemes "$src"
+    {{ dev }}python3 scripts/tinted-schemes.py "$src" tinted/schemes.json
+
 # The website (site/, twinight.red-oxide.org) builds with the Zola in the `site`
 # dev shell; CI checks it is the version Cloudflare Pages builds with.
 zola := "nix develop .#site --command zola --root site"

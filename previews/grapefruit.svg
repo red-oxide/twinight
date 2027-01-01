@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="824" height="542" viewBox="0 0 824 542" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="100%" height="100%" rx="10" fill="#11201f"/>
+<text x="24" y="40" fill="#e8efe9" font-size="20" font-weight="bold">Grapefruit</text>
+<text x="800" y="40" fill="#92aaa6" font-size="13" text-anchor="end">dark · by chrisppy</text>
+<text x="24" y="78" fill="#92aaa6" font-size="13">base00–base07 · background to foreground</text>
+<rect x="24" y="88" width="90" height="64" rx="6" fill="#11201f" stroke="#253d3a"/>
+<text x="32" y="110" fill="#fbfdfb" font-size="13" font-weight="bold">base00</text>
+<text x="32" y="140" fill="#fbfdfb" font-size="12">#11201f</text><rect x="122" y="88" width="90" height="64" rx="6" fill="#172927" stroke="#253d3a"/>
+<text x="130" y="110" fill="#fbfdfb" font-size="13" font-weight="bold">base01</text>
+<text x="130" y="140" fill="#fbfdfb" font-size="12">#172927</text><rect x="220" y="88" width="90" height="64" rx="6" fill="#253d3a" stroke="#253d3a"/>
+<text x="228" y="110" fill="#fbfdfb" font-size="13" font-weight="bold">base02</text>
+<text x="228" y="140" fill="#fbfdfb" font-size="12">#253d3a</text><rect x="318" y="88" width="90" height="64" rx="6" fill="#46615d" stroke="#253d3a"/>
+<text x="326" y="110" fill="#fbfdfb" font-size="13" font-weight="bold">base03</text>
+<text x="326" y="140" fill="#fbfdfb" font-size="12">#46615d</text><rect x="416" y="88" width="90" height="64" rx="6" fill="#92aaa6" stroke="#253d3a"/>
+<text x="424" y="110" fill="#11201f" font-size="13" font-weight="bold">base04</text>
+<text x="424" y="140" fill="#11201f" font-size="12">#92aaa6</text><rect x="514" y="88" width="90" height="64" rx="6" fill="#e8efe9" stroke="#253d3a"/>
+<text x="522" y="110" fill="#11201f" font-size="13" font-weight="bold">base05</text>
+<text x="522" y="140" fill="#11201f" font-size="12">#e8efe9</text><rect x="612" y="88" width="90" height="64" rx="6" fill="#f2f6f2" stroke="#253d3a"/>
+<text x="620" y="110" fill="#11201f" font-size="13" font-weight="bold">base06</text>
+<text x="620" y="140" fill="#11201f" font-size="12">#f2f6f2</text><rect x="710" y="88" width="90" height="64" rx="6" fill="#fbfdfb" stroke="#253d3a"/>
+<text x="718" y="110" fill="#11201f" font-size="13" font-weight="bold">base07</text>
+<text x="718" y="140" fill="#11201f" font-size="12">#fbfdfb</text>
+<text x="24" y="182" fill="#92aaa6" font-size="13">base08–base0F · accents</text>
+<rect x="24" y="192" width="90" height="64" rx="6" fill="#f0706a" stroke="#253d3a"/>
+<text x="32" y="214" fill="#11201f" font-size="13" font-weight="bold">base08</text>
+<text x="32" y="244" fill="#11201f" font-size="12">#f0706a</text><rect x="122" y="192" width="90" height="64" rx="6" fill="#f59a52" stroke="#253d3a"/>
+<text x="130" y="214" fill="#11201f" font-size="13" font-weight="bold">base09</text>
+<text x="130" y="244" fill="#11201f" font-size="12">#f59a52</text><rect x="220" y="192" width="90" height="64" rx="6" fill="#f0cf65" stroke="#253d3a"/>
+<text x="228" y="214" fill="#11201f" font-size="13" font-weight="bold">base0A</text>
+<text x="228" y="244" fill="#11201f" font-size="12">#f0cf65</text><rect x="318" y="192" width="90" height="64" rx="6" fill="#72c27d" stroke="#253d3a"/>
+<text x="326" y="214" fill="#11201f" font-size="13" font-weight="bold">base0B</text>
+<text x="326" y="244" fill="#11201f" font-size="12">#72c27d</text><rect x="416" y="192" width="90" height="64" rx="6" fill="#4fc4bf" stroke="#253d3a"/>
+<text x="424" y="214" fill="#11201f" font-size="13" font-weight="bold">base0C</text>
+<text x="424" y="244" fill="#11201f" font-size="12">#4fc4bf</text><rect x="514" y="192" width="90" height="64" rx="6" fill="#73b3e8" stroke="#253d3a"/>
+<text x="522" y="214" fill="#11201f" font-size="13" font-weight="bold">base0D</text>
+<text x="522" y="244" fill="#11201f" font-size="12">#73b3e8</text><rect x="612" y="192" width="90" height="64" rx="6" fill="#f08cc0" stroke="#253d3a"/>
+<text x="620" y="214" fill="#11201f" font-size="13" font-weight="bold">base0E</text>
+<text x="620" y="244" fill="#11201f" font-size="12">#f08cc0</text><rect x="710" y="192" width="90" height="64" rx="6" fill="#d7b894" stroke="#253d3a"/>
+<text x="718" y="214" fill="#11201f" font-size="13" font-weight="bold">base0F</text>
+<text x="718" y="244" fill="#11201f" font-size="12">#d7b894</text>
+<text x="24" y="286" fill="#92aaa6" font-size="13">base10–base17 · Base24 extensions</text>
+<rect x="24" y="296" width="90" height="64" rx="6" fill="#0b1a19" stroke="#253d3a"/>
+<text x="32" y="318" fill="#fbfdfb" font-size="13" font-weight="bold">base10</text>
+<text x="32" y="348" fill="#fbfdfb" font-size="12">#0b1a19</text><rect x="122" y="296" width="90" height="64" rx="6" fill="#071615" stroke="#253d3a"/>
+<text x="130" y="318" fill="#fbfdfb" font-size="13" font-weight="bold">base11</text>
+<text x="130" y="348" fill="#fbfdfb" font-size="12">#071615</text><rect x="220" y="296" width="90" height="64" rx="6" fill="#ff938c" stroke="#253d3a"/>
+<text x="228" y="318" fill="#11201f" font-size="13" font-weight="bold">base12</text>
+<text x="228" y="348" fill="#11201f" font-size="12">#ff938c</text><rect x="318" y="296" width="90" height="64" rx="6" fill="#ffe79b" stroke="#253d3a"/>
+<text x="326" y="318" fill="#11201f" font-size="13" font-weight="bold">base13</text>
+<text x="326" y="348" fill="#11201f" font-size="12">#ffe79b</text><rect x="416" y="296" width="90" height="64" rx="6" fill="#8bdc96" stroke="#253d3a"/>
+<text x="424" y="318" fill="#11201f" font-size="13" font-weight="bold">base14</text>
+<text x="424" y="348" fill="#11201f" font-size="12">#8bdc96</text><rect x="514" y="296" width="90" height="64" rx="6" fill="#6cded9" stroke="#253d3a"/>
+<text x="522" y="318" fill="#11201f" font-size="13" font-weight="bold">base15</text>
+<text x="522" y="348" fill="#11201f" font-size="12">#6cded9</text><rect x="612" y="296" width="90" height="64" rx="6" fill="#91ccff" stroke="#253d3a"/>
+<text x="620" y="318" fill="#11201f" font-size="13" font-weight="bold">base16</text>
+<text x="620" y="348" fill="#11201f" font-size="12">#91ccff</text><rect x="710" y="296" width="90" height="64" rx="6" fill="#ffafd7" stroke="#253d3a"/>
+<text x="718" y="318" fill="#11201f" font-size="13" font-weight="bold">base17</text>
+<text x="718" y="348" fill="#11201f" font-size="12">#ffafd7</text>
+<rect x="24" y="384" width="776" height="134" rx="6" fill="#172927" stroke="#253d3a"/>
+<text x="40" y="414" font-size="14" xml:space="preserve"><tspan fill="#46615d"># Opening day at the ballpark</tspan></text>
+<text x="40" y="436" font-size="14" xml:space="preserve"><tspan fill="#f08cc0">def </tspan><tspan fill="#73b3e8">first_pitch</tspan><tspan fill="#e8efe9">(</tspan><tspan fill="#f0706a">team</tspan><tspan fill="#e8efe9">: </tspan><tspan fill="#f0cf65">str</tspan><tspan fill="#e8efe9">, </tspan><tspan fill="#f0706a">inning</tspan><tspan fill="#e8efe9">: </tspan><tspan fill="#f0cf65">int</tspan><tspan fill="#e8efe9"> = </tspan><tspan fill="#f59a52">1</tspan><tspan fill="#e8efe9">) -&gt; </tspan><tspan fill="#f0cf65">Game</tspan><tspan fill="#e8efe9">:</tspan></text>
+<text x="40" y="458" font-size="14" xml:space="preserve"><tspan fill="#f08cc0">    if not </tspan><tspan fill="#f0706a">team</tspan><tspan fill="#e8efe9">:</tspan></text>
+<text x="40" y="480" font-size="14" xml:space="preserve"><tspan fill="#f08cc0">        raise </tspan><tspan fill="#f0cf65">ValueError</tspan><tspan fill="#e8efe9">(</tspan><tspan fill="#72c27d">&quot;no lineup\n&quot;</tspan><tspan fill="#e8efe9">)</tspan></text>
+<text x="40" y="502" font-size="14" xml:space="preserve"><tspan fill="#f08cc0">    return </tspan><tspan fill="#f0cf65">Game</tspan><tspan fill="#e8efe9">(home=</tspan><tspan fill="#72c27d">&quot;Birds&quot;</tspan><tspan fill="#e8efe9">, innings=</tspan><tspan fill="#f59a52">9</tspan><tspan fill="#e8efe9"> + </tspan><tspan fill="#f0706a">inning</tspan><tspan fill="#e8efe9">)</tspan></text>
+</svg>

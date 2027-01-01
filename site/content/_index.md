@@ -14,8 +14,8 @@ lights: every theme has a light and a dark variant. Pick one in your NixOS or
 Home Manager configuration, and twinight colors your terminal, your editor, your
 GTK and Qt apps and your boot splash with it.
 
-- **Six themes, twelve schemes**, each accent tested for 4.5:1 contrast on the
-  background. See them all on the [themes](@/themes/_index.md) page.
+- **Thirteen themes, twenty-six schemes**, each accent tested for 4.5:1 contrast
+  on the background. See them all on the [themes](@/themes/_index.md) page.
 - **One module** for NixOS and Home Manager that selects a theme and exposes
   its colors to the rest of your configuration.
 - **Application colors** for kitty, Helix, fish, starship, git, bat, eza,

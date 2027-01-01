@@ -15,6 +15,17 @@ Routine flake input updates and formatting commits are left out.
 
 ### Added
 
+- FreeCAD and ConstructCraft colors: `apps.freecad` is FreeCAD 1.1+
+  preferences for freecad-flake's `userCfg` (its Dark or Light theme with the
+  stylesheet recolored, plus the 3D view, sketcher, editor and workbenches), and
+  `apps.constructcraft` is ConstructCraft's color tokens for
+  constructcraft-flake's `palette` override.
+- Colors for twelve more programs in `lib.base24.apps`, with a
+  `wrapperModules` module for each but waybar: the terminals foot, Alacritty,
+  Ghostty and WezTerm (with `base24.opacity`), Hyprland (0.55+, Lua config),
+  hyprlock (`$base00`–`$base17` variables and an optional themed input field),
+  swaylock, fuzzel, mako, btop and tmux, and a Waybar stylesheet of
+  `@define-color`s. An `ansi` helper gives the 16 terminal colors in order.
 - Seven new themes, each with a dark and a `-light` variant: `twinight`
   (twinight's own, under the lights at dusk), `scorecard` (a hand-turned
   scoreboard; its light variant is the paper scorecard), `rain-delay` (muted,

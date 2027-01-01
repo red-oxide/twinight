@@ -7,3 +7,6 @@ result
 
 # The website's build (site/)
 /site/public/
+
+# Python bytecode (scripts/)
+__pycache__/

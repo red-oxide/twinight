@@ -49,9 +49,14 @@ def convert(path: Path, system: str) -> dict:
 
 def main() -> int:
     checkout, output = Path(sys.argv[1]), Path(sys.argv[2])
-    git = lambda *args: subprocess.run(
-        ["git", "-C", str(checkout), *args], check=True, capture_output=True, text=True
-    ).stdout.strip()
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", "-C", str(checkout), *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
 
     result = {
         "source": {
@@ -66,13 +71,15 @@ def main() -> int:
         for path in sorted((checkout / system).glob("*.yaml")):
             try:
                 schemes[path.stem] = convert(path, system)
-            except Exception as err:  # noqa: BLE001 - report and skip bad files
+            except (OSError, ValueError, TypeError, yaml.YAMLError) as err:
                 print(f"skipped {system}/{path.name}: {err}", file=sys.stderr)
                 skipped += 1
         result[system] = schemes
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    output.write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     print(
         f"{len(result['base16'])} base16 and {len(result['base24'])} base24 schemes"
         f" from {result['source']['rev'][:7]}, {skipped} skipped",

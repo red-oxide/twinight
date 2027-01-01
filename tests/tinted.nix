@@ -6,7 +6,7 @@
 
 let
   inherit (base24) tinted;
-  schemes = builtins.removeAttrs tinted [
+  schemes = removeAttrs tinted [
     "base16"
     "base24"
     "source"

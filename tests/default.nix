@@ -23,6 +23,7 @@ let
     formats = ./formats.nix;
     apps = ./apps;
     themes = ./themes.nix;
+    tinted = ./tinted.nix;
     module = ./module.nix;
   };
 in

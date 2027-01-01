@@ -9,7 +9,7 @@
 }:
 
 let
-  colors = (base24.apps.alacritty theme).colors;
+  inherit (base24.apps.alacritty theme) colors;
 in
 {
   palette =

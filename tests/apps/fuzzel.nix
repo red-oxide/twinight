@@ -4,7 +4,7 @@
 { base24, theme, ... }:
 
 let
-  colors = (base24.apps.fuzzel theme).colors;
+  inherit (base24.apps.fuzzel theme) colors;
 in
 {
   # RRGGBBAA, opaque.

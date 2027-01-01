@@ -10,7 +10,7 @@
 theme:
 let
   c = core.getColors theme;
-  variant = (core.getMeta theme).variant;
+  inherit (core.getMeta theme) variant;
   pair = fg: bg: "${c.${fg}} ${c.${bg}}";
   palette = builtins.listToAttrs (
     builtins.genList (i: {
